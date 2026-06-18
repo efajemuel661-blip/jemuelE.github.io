@@ -1,0 +1,140 @@
+body{
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    margin: 0;
+}
+#calcu{
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    background: #0f172a;
+    border-radius: 25px;
+    padding: 20px;
+    align-items: center;
+}
+#keys{
+    grid-template-columns: repeat(4, 1fr);
+    display: grid;
+    border-left: 0px;
+    border-right: 0px;
+    padding: 20px;
+    gap: 13px;
+    padding: 25px;
+}
+#keys button:hover{
+    background: #7c3aed;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(124,58,237,0.6);
+    
+}
+#keys button:active{
+    background: #9b68f3;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(124,58,237,0.6);
+    
+}
+#display{
+    text-align: left;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    font-size: 2rem;
+    position: relative;
+    text-align: right;
+    font-size: 2rem;
+     text-align: right;
+    font-size: 2rem;
+    caret-color: #7c3aed;
+}
+#display{
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #111827, #1e293b);
+    color: #7c3aed;
+    font-size: 3.5rem;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: right;
+    position: relative;
+}
+
+/* blinking cursor */
+#display::after{
+    content: "|";
+    animation: blink 1s infinite;
+    position: absolute;
+    right: 20px;
+    color: #7c3aed;
+}
+
+@keyframes blink{
+    50% { opacity: 0; }
+}
+
+/* blinking caret effect */
+#display.cursor{
+    caret-color: transparent;
+    box-shadow: 0 0 25px rgba(124,58,237,0.6);
+}
+
+@keyframes blink{
+    50%{
+        border-color: transparent;
+    }
+}
+
+
+button{
+    width: 100px;
+    height: 100px;
+    border: none;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+
+}
+input{
+    width: 100%;
+    height: 120px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #1e293b
+    );
+
+    color: #7c3aed;
+
+    border: 2px solid #7c3aed;
+    border-radius: 20px;
+
+    padding: 20px 30px;
+
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-align: right;
+
+    box-shadow:
+        0 0 20px rgba(124,58,237,0.3),
+        inset 0 0 10px rgba(0,0,0,0.4);
+
+    margin-bottom: 20px;
+}
+.operator{
+    background: #5b21b6;
+    color: white;
+}
+
+.operator:hover{
+    background: #7c3aed;
+}
+
+.operator:active{
+    background: #9b68f3;
+}
